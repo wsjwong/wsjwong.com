@@ -99,4 +99,4 @@ That setup was not the benchmark winner on paper.
 
 It was the setup that actually made sense to live with.
 
-If you want the full benchmark numbers, I also published the detailed write-up: [Benchmarking Qwen 27B and ComfyUI on One RTX 5090](/posts/2026/benchmarking-qwen-27b-and-comfyui-on-one-rtx-5090).
+If you want the full benchmark numbers, I also published the detailed write-up: [Benchmarking Qwen 27B and ComfyUI on One RTX 5090](/posts/2026/benchmarking-qwen-27b-and-comfyui-on-one-rtx-5090/).

@@ -1,7 +1,7 @@
 // @ts-check
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
-import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import AstroPWA from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
@@ -10,11 +10,10 @@ import remarkToc from "remark-toc";
 import { SITE } from "./src/site.config";
 import { remarkLazyLoadImages } from "./src/utils/remarkLazyLoadImages.mjs";
 
-const siteUrl = SITE.website.replace(/\/$/, "");
-
 export default defineConfig({
   site: SITE.website,
-  trailingSlash: "never",
+  // Cloudflare Pages serves directory indexes at the URL with the final slash.
+  trailingSlash: "always",
   markdown: {
     remarkPlugins: [
       remarkToc,
@@ -30,47 +29,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      serialize(item) {
-        if (item.url.endsWith("/") && item.url !== `${siteUrl}/`) {
-          item.url = item.url.slice(0, -1);
-        }
-
-        const url = item.url;
-        item.changefreq = ChangeFreqEnum.MONTHLY;
-        item.priority = 0.5;
-
-        if (url === siteUrl || url === `${siteUrl}/`) {
-          item.priority = 1.0;
-          item.changefreq = ChangeFreqEnum.DAILY;
-          item.lastmod = new Date().toISOString();
-        } else if (url.endsWith("/posts") || url.endsWith("/about") || url.endsWith("/search")) {
-          item.priority = 0.9;
-          item.changefreq = ChangeFreqEnum.WEEKLY;
-        } else if (
-          url.includes("/posts/2026") ||
-          url.includes("/posts/2025") ||
-          url.includes("/posts/2024")
-        ) {
-          item.priority = 0.8;
-          item.changefreq = ChangeFreqEnum.WEEKLY;
-        } else if (
-          url.includes("/posts/2023") ||
-          url.includes("/posts/2022") ||
-          url.includes("/posts/2021") ||
-          url.includes("/posts/2020")
-        ) {
-          item.priority = 0.6;
-          item.changefreq = ChangeFreqEnum.MONTHLY;
-        } else if (url.includes("/posts/201")) {
-          item.priority = 0.4;
-          item.changefreq = ChangeFreqEnum.YEARLY;
-        } else if (url.includes("/tags/")) {
-          item.priority = 0.1;
-          item.changefreq = ChangeFreqEnum.YEARLY;
-        }
-
-        return item;
-      },
+      filter: (url) => !["/open-mail/", "/search/"].includes(new URL(url).pathname),
     }),
     react(),
     AstroPWA({

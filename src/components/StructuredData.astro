@@ -8,7 +8,7 @@ export interface Props {
 
 const { type, data } = Astro.props;
 const siteUrl = SITE.website.replace(/\/$/, "");
-const profileUrl = SITE.profile || `${siteUrl}/about`;
+const profileUrl = SITE.profile || `${siteUrl}/about/`;
 const avatarUrl = `${siteUrl}/${SITE.ogImage}`;
 
 let structuredData = {};
@@ -67,7 +67,7 @@ if (type === "BlogPosting") {
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${siteUrl}/search?q={search_term_string}`,
+      target: `${siteUrl}/search/?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

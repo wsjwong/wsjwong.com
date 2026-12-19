@@ -28,7 +28,7 @@ interface SiteConfig {
 export const SITE: SiteConfig = {
   website: "https://wsjwong.com/",
   author: "Joe Wong",
-  profile: "https://wsjwong.com/about",
+  profile: "https://wsjwong.com/about/",
   desc: "Building products, sharing notes, and shipping in public.",
   title: "Joe Wong",
   ogImage: "avatar.jpg",
@@ -52,8 +52,8 @@ export const SITE_DESCRIPTION = SITE.desc;
 
 export const NAV_LINKS: SocialLink[] = [
   { href: "/", label: "Home" },
-  { href: "/posts", label: "Posts" },
-  { href: "/about", label: "About" },
+  { href: "/posts/", label: "Posts" },
+  { href: "/about/", label: "About" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

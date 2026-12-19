@@ -13,10 +13,10 @@ const withBase = (path: string) => `${baseUrl}${path.replace(/^\//, "")}`;
 export interface Props {
   title?: string;
   author?: string;
-  profile?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  noindex?: boolean;
   pubDatetime?: Date;
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
@@ -25,10 +25,10 @@ export interface Props {
 const {
   title = SITE.title,
   author = SITE.author,
-  profile = SITE.profile,
   description = SITE.desc,
   ogImage = SITE.ogImage || "og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
+  noindex = false,
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
@@ -40,22 +40,6 @@ const resolvedOgImage = /^https?:\/\//.test(ogImage)
     ? ogImage
     : withBase(ogImage);
 const socialImageURL = new URL(resolvedOgImage, Astro.url);
-
-const structuredData: Record<string, unknown> = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
-};
 ---
 
 <!doctype html>
@@ -68,7 +52,7 @@ const structuredData: Record<string, unknown> = {
     <link rel="alternate icon" type="image/x-icon" href={withBase("favicon.ico")} />
     <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
     <link rel="manifest" href={withBase("manifest.webmanifest")} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <meta name="generator" content={Astro.generator} />
 
     <!-- General Meta Tags -->
@@ -81,7 +65,7 @@ const structuredData: Record<string, unknown> = {
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={socialImageURL} />
 
     <!-- Article Published/Modified time -->
@@ -104,17 +88,10 @@ const structuredData: Record<string, unknown> = {
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
+    {!noindex && <meta property="twitter:url" content={canonicalURL} />}
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
-
-    <!-- Google JSON-LD Structured data -->
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify(structuredData)}
-    />
 
     <!-- Enable RSS feed auto-discovery  -->
     <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
