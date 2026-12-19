@@ -1,0 +1,39 @@
+---
+import { format, smallFirms } from "./counts";
+
+const counts = smallFirms("6202", "7022");
+const x = (i: number) => (100 * i) / (counts.length - 1);
+const y = (n: number) => (100 * (245000 - n)) / (245000 - 190000);
+const points = counts.map((n, i) => `${x(i)},${y(n)}`).join(" ");
+---
+<figure class="not-prose uk-figure">
+  <figcaption>Small IT and management consultancies · March</figcaption>
+  <div class="plot" aria-hidden="true">
+    <div class="launch"><span>ChatGPT launches</span></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polyline points={points} />
+    </svg>
+    {counts.map((n, i) => (
+      <div class:list={["point", { first: i === 0, early: i === 1 }]} style={`left:${x(i)}%`}>
+        <i style={`top:${y(n)}%`}>{[0, 1, 5].includes(i) && <b>{format(n)}</b>}</i>
+        <span>{2021 + i}</span>
+      </div>
+    ))}
+  </div>
+  <span class="sr-only">ChatGPT launched in November 2022. {counts.map((n, i) => `March ${2021+i}: ${format(n)}`).join('; ')}.</span>
+</figure>
+<style>
+  .plot { position:relative; height:clamp(7.5rem,31vw,11rem); margin:2.27rem 1rem 2.88rem; font-size:clamp(.74rem,3.2vw,.85rem); border-bottom:1px solid rgb(var(--border)); line-height:1.15; }
+  svg { width:100%; height:100%; position:absolute; overflow:visible; }
+  polyline { fill:none; stroke:var(--orange); stroke-width:2.6; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  /* November 30, 2022 is about 21 months into the 60-month window. */
+  .launch { position:absolute; left:35%; top:-1rem; bottom:0; border-left:1.5px dashed rgb(var(--foreground) / .5); }
+  .launch span { position:absolute; left:.41rem; top:-.32rem; white-space:nowrap; opacity:.8; }
+  .point { position:absolute; height:100%; }
+  .point span { position:absolute; top:calc(100% + .47rem); transform:translateX(-50%); opacity:.8; }
+  i { position:absolute; width:.59rem; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); color:var(--orange); background:rgb(var(--background)); box-shadow:inset 0 0 0 2px currentColor; font-style:normal; }
+  .first i, .point:last-child i { background:currentColor; width:.69rem; }
+  b { position:absolute; right:-.71rem; bottom:calc(100% + .32rem); font-size:clamp(.91rem,4vw,1.1rem); font-weight:720; letter-spacing:-.025em; }
+  .first b { left:-.68rem; right:auto; }
+  .early b { bottom:auto; top:calc(100% + .47rem); right:-.42rem; }
+</style>

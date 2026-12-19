@@ -1,0 +1,44 @@
+---
+import { signed, smallFirms, software } from "./counts";
+
+const hair = smallFirms("9602");
+---
+<figure class="not-prose uk-figure comparison">
+  <figcaption>Small UK firms · March 2021 to March 2026</figcaption>
+  <dl>
+    <div>
+      <dt>
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <g transform="rotate(40 22 32)">
+            <path d="M18 57H12Q9 57 9 54V8Q9 5 12 5H25Q28 5 28 8V11H15V51H28V54Q28 57 25 57Z"/>
+            <path d="M15 16H27M15 21H27M15 26H27M15 31H27M15 36H27M15 41H27M15 46H27"/>
+          </g>
+          <g transform="rotate(16 65 33)">
+            <circle cx="52" cy="51" r="8.6"/><circle cx="78" cy="51" r="8.6"/>
+            <path d="M56 43L81 4C80 15 74 23 65 30M74 43L49 4C50 15 56 23 65 30"/>
+          </g>
+        </svg>
+        Hair &amp; beauty
+      </dt>
+      <dd>{signed(hair[5]-hair[0])}</dd>
+    </div>
+    <div>
+      <dt>
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <path d="M15 48V13Q15 8 20 8H76Q81 8 81 13V48M7 48H38L40 51H56L58 48H89V51Q89 57 83 57H13Q7 57 7 51Z"/>
+          <path d="M39 22L32 28L39 34M57 22L64 28L57 34M51 19L45 37"/>
+        </svg>
+        Software
+      </dt>
+      <dd>{signed(software[5]-software[0])}</dd>
+    </div>
+  </dl>
+</figure>
+<style>
+  figure { text-align:center; }
+  dl { display:grid; grid-template-columns:1fr 1fr; max-width:31rem; margin:1.2rem auto 0; }
+  dl > div { display:flex; flex-direction:column; position:relative; padding-top:3.93rem; }
+  dt { order:2; font-weight:660; font-size:clamp(.89rem,4vw,1.1rem); letter-spacing:-.02em; }
+  dd { font-weight:785; line-height:1.12; font-size:clamp(2.05rem,9.4vw,3rem); letter-spacing:-.043em; color:rgb(var(--accent)); font-variant-numeric:proportional-nums; }
+  svg { position:absolute; top:0; left:50%; transform:translateX(-50%); width:5.2rem; height:3.52rem; fill:none; stroke:currentColor; stroke-width:2.85; stroke-linecap:round; stroke-linejoin:round; }
+</style>

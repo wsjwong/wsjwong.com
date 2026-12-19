@@ -1,0 +1,31 @@
+---
+import { signed, software } from "./counts";
+
+// Same three SIC classes in ONS Table 4 for March 2019 and 2020, before ons.json starts.
+const counts = [28755 + 265 + 1840, 28615 + 280 + 1900, ...software];
+const changes = counts.slice(1).map((n, i) => n - counts[i]);
+const extent = Math.max(...changes.map(Math.abs));
+---
+<figure class="not-prose uk-figure growth">
+  <figcaption><b>Small UK software firms · 0–4 people</b>Net change in the year to March</figcaption>
+  <dl>
+    {changes.map((n, i) => (
+      <div class:list={{loss: n < 0}}>
+        <dt>{2020 + i}</dt>
+        <dd style={`height:${50*Math.abs(n)/extent}%`}><b>{signed(n)}</b></dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+<style>
+  figcaption { text-align:center; }
+  dl { position:relative; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); height:clamp(12rem,54vw,15rem); margin:2.8rem 0 4.65rem; }
+  dl::before { content:''; position:absolute; inset:50% 0 auto; border-top:1px solid rgb(var(--foreground)); }
+  dl div { position:relative; text-align:center; }
+  dt { position:absolute; top:calc(100% + 2.02rem); width:100%; font-size:clamp(.71rem,3.32vw,.92rem); opacity:.8; }
+  dd { color:rgb(var(--accent)); position:absolute; bottom:50%; width:100%; }
+  dd::before { content:''; display:block; width:68%; height:100%; margin:auto; background:currentColor; }
+  dd b { position:absolute; left:0; bottom:calc(100% + .31rem); width:100%; font-size:clamp(.69rem,3.48vw,1.13rem); font-weight:740; line-height:1.2; letter-spacing:-.055em; }
+  .loss dd { top:50%; bottom:auto; color:var(--orange); }
+  .loss b { top:calc(100% + .31rem); bottom:auto; }
+</style>

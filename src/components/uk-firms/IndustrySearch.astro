@@ -1,0 +1,100 @@
+---
+import { examples, firms } from "./counts";
+
+const cuts = ["0–4", "5+"];
+const aliases: Record<string, string> = {
+  ...examples,
+  "9602": "hair beauty barber salon",
+  "9313": "gyms",
+  "4791": "online shops",
+  "4520": "car repair garages",
+  "4511": "car sales dealers",
+  "8623": "dentists",
+  "6201": "software developers coding",
+  "5821": "game publishing",
+  "7820": "temp agencies",
+};
+const lookup = Object.entries(firms).map(([code, { name, years }]) => ({
+  code,
+  name,
+  alias: aliases[code],
+  start: years[0].slice(0, 2),
+  end: years[5].slice(0, 2),
+}));
+---
+<industry-explorer class="not-prose" data-figures={JSON.stringify(lookup)}>
+  <input type="search" placeholder={`Search ${lookup.length} industries or a SIC code`} aria-label="Find a UK industry by name or SIC code" />
+  <div class="matches" hidden tabindex="0" aria-label="Industry comparisons" role="region"></div>
+  <span class="sr-only" role="status"></span>
+  <template>
+    <table>
+      <caption></caption>
+      <thead><tr><th scope="col">People</th><th scope="col">2021</th><th scope="col">2026</th><th scope="col">Change</th><th scope="col">%</th></tr></thead>
+      <tbody>{cuts.map(cut => <tr><th scope="row">{cut}</th><td></td><td></td><td></td><td></td></tr>)}</tbody>
+    </table>
+  </template>
+</industry-explorer>
+<script is:inline data-explorer>
+  if (!customElements.get('industry-explorer')) {
+    customElements.define('industry-explorer', class extends HTMLElement {
+      connectedCallback() {
+        if (this.ready) return;
+        this.ready = true;
+        const input = this.querySelector('input');
+        const matches = this.querySelector('.matches');
+        const table = this.querySelector('template').content.querySelector('table');
+        const status = this.querySelector('[role=status]');
+        const normalise = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+        const data = JSON.parse(this.dataset.figures);
+        for (const item of data) item.text = normalise([item.code, item.name, item.alias].join(' '));
+        const fmt = new Intl.NumberFormat('en-GB',{ maximumFractionDigits:1 }).format;
+        const signed = n => (n>0?'+':n<0?'−':'') + fmt(Math.abs(n));
+        const result = ({name,code,start,end}) => {
+          const copy = table.cloneNode(true);
+          copy.caption.textContent = `${name} · ${code}`;
+          copy.querySelectorAll('tbody tr').forEach(({cells},i) => {
+            const change = end[i]-start[i];
+            cells[1].textContent = fmt(start[i]);
+            cells[2].textContent = fmt(end[i]);
+            cells[3].textContent = signed(change);
+            cells[4].textContent = start[i] ? signed(100*change/start[i])+'%' : '—';
+          });
+          return copy;
+        };
+        input.oninput = () => {
+          const query = normalise(input.value);
+          matches.hidden = query.length < 2;
+          matches.replaceChildren();
+          status.textContent = '';
+          if (matches.hidden) return;
+          const terms = query.split(' ');
+          const found = data.filter(item => terms.every(term => item.text.includes(term)));
+          const rank = item => normalise(item.name).startsWith(query) ? 0 : (' '+item.text).includes(' '+query) ? 1 : 2;
+          found.sort((a,b) => rank(a)-rank(b));
+          if (!found.length) matches.textContent = 'No match. Try another word or a four-digit code.';
+          matches.append(...found.slice(0,20).map(result));
+          if (found.length > 20) matches.append(`Showing 20 of ${found.length}. Narrow your search to see more.`);
+          matches.scrollTop = 0;
+          status.textContent = found.length ? `${found.length} ${found.length===1 ? 'result' : 'results'}. ${found[0].name}` : 'No results';
+        };
+      }
+    });
+  }
+</script>
+<style>
+  industry-explorer { display:block; margin:2.2rem 0 1.25rem; padding-top:1.35rem; border-top:1px solid rgb(var(--border)); font-size:.92rem; line-height:1.35; font-variant-numeric:tabular-nums; }
+  industry-explorer:not(:defined) { display:none; }
+  input { width:100%; padding:.62rem .76rem; border:1px solid rgb(var(--foreground) / .33); border-radius:.4rem; font-size:1rem; }
+  input::placeholder { color:rgb(var(--foreground) / .7); font-size:.91rem; }
+  .matches { max-height:19rem; overflow:auto; padding:.6rem 0; border-bottom:1px solid rgb(var(--border)); }
+  table { width:100%; text-align:right; table-layout:fixed; margin-bottom:.75rem; }
+  caption { text-align:left; font-weight:600; padding:.4rem 0; }
+  th, td { font-weight:400; padding:.35rem 0; }
+  th:first-child { text-align:left; width:16%; }
+  tbody th { font-weight:700; }
+  tbody tr:first-child th { color:rgb(var(--accent)); }
+  tbody tr:last-child th { color:var(--orange); }
+  @media(max-width:42rem){
+    industry-explorer { font-size:clamp(.73rem,3.25vw,.91rem); }
+  }
+</style>

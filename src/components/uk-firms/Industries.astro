@@ -1,0 +1,43 @@
+---
+import { examples, signed, smallFirms } from "./counts";
+
+const rows = Object.entries(examples)
+  .map(([code, name]) => {
+    const counts = smallFirms(code);
+    return { name, change: 100 * (counts[5] / counts[0] - 1) };
+  })
+  .sort((a, b) => b.change - a.change);
+const high = rows[0].change;
+const low = rows[rows.length - 1].change;
+const zero = (-100 * low) / (high - low);
+---
+<figure class="not-prose uk-figure industries">
+  <figcaption><b>Change in UK firms with 0–4 people</b>March 2021 to March 2026</figcaption>
+  <dl class="charts" style={`--zero:${zero}%`}>
+    {rows.map(({ name, change }) => (
+      <div class:list={{ loss: change < 0 }}>
+        <dt>{name}</dt>
+        <dd>
+          <span aria-hidden="true"><i style={`width:${100 * Math.abs(change) / (high - low)}%`}></i></span>
+          <strong>{signed(Math.round(change))}%</strong>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+<style>
+  figcaption b { font-size:clamp(1rem,4.85vw,1.32rem); }
+  dl { margin-top:.9rem; }
+  dl > div { display:grid; grid-template-columns:36% 1fr; min-height:2.53rem; font-size:clamp(.8rem,3.75vw,1rem); line-height:1.18; }
+  dt { align-self:center; font-weight:605; padding:.24rem .33rem .24rem 0; letter-spacing:-.013em; }
+  dd { display:grid; grid-template-columns:1fr 4em; align-items:center; color:rgb(var(--accent)); text-align:right; }
+  strong { font-size:1.19em; letter-spacing:-.032em; }
+  span { position:relative; height:100%; }
+  span::before { content:''; position:absolute; left:var(--zero); top:0; bottom:0; border-left:1px solid rgb(var(--foreground) / .5); }
+  i { position:absolute; left:var(--zero); top:50%; transform:translateY(-50%); height:1rem; background:currentColor; }
+  .loss dd { color:var(--orange); }
+  .loss i { left:auto; right:calc(100% - var(--zero)); }
+  @media(min-width:34rem){
+    dl > div { grid-template-columns:34% 1fr; min-height:2.72rem; }
+  }
+</style>
