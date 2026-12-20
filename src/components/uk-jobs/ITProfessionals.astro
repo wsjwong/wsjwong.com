@@ -1,0 +1,40 @@
+---
+// ONS Annual Population Survey, SOC 213. Sheets JD22 and JD25, cells C23:G23.
+const rows = [
+  { age: "16–24", from: 76943, to: 61782 },
+  { age: "25–34", from: 362170, to: 415142 },
+  { age: "35–49", from: 547527, to: 574818 },
+  { age: "50+", from: 283903, to: 353299 },
+  { age: "All ages", from: 1270543, to: 1405041 },
+];
+---
+<figure class="not-prose occupations">
+  <figcaption>Change in the number of UK IT professionals, 2022 to 2025</figcaption>
+  <dl>
+    {rows.map(({age, from, to}) => {
+      const pct = (to - from) / from * 100;
+      return <div class="row">
+        <dt>{age}</dt>
+        <dd>
+          <span aria-hidden="true">
+            <i class:list={{loss:pct < 0}} style={`width:${Math.abs(pct) * 2}%`}></i>
+          </span>
+          <b>{pct < 0 ? '−' : '+'}{Math.abs(pct).toFixed(1)}%</b>
+        </dd>
+      </div>;
+    })}
+  </dl>
+</figure>
+<style>
+  .occupations { margin:1.75rem 0; font-variant-numeric:tabular-nums; color:rgb(var(--foreground)); line-height:1.4; font-size:clamp(.84rem,3.8vw,1rem); }
+  figcaption { font-size:clamp(1rem,4.25vw,1.08rem); font-weight:650; text-wrap:balance; margin-bottom:.9rem; }
+  .row { display:grid; grid-template-columns:5.05em 1fr; align-items:center; }
+  .row:last-child { margin-top:.45rem; padding-top:.45rem; border-top:1px solid rgb(var(--foreground) / .25); font-weight:650; }
+  dd { display:grid; grid-template-columns:1fr 4.5em; text-align:right; align-items:center; }
+  span { position:relative; height:2.35rem; }
+  span::after { content:''; position:absolute; inset:0 0 0 50%; border-left:1px solid rgb(var(--foreground) / .62); }
+  i { position:absolute; left:50%; top:29%; height:42%; background:#4668e8; }
+  .loss { transform:translateX(-100%); background:#cf6819; }
+  :global([data-theme='dark']) i { background:#809bff; }
+  :global([data-theme='dark']) .loss { background:#f2a450; }
+</style>

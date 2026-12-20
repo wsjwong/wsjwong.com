@@ -1,0 +1,75 @@
+---
+title: "What the UK unemployment rate misses about the AI jobs debate"
+description: "The UK had 11% more IT professionals in 2025 than in 2022, but 20% fewer under 25. I looked at who’s getting hired and what that tells us about AI."
+pubDatetime: 2026-12-20T22:21:00Z
+tags: ["ai", "uk", "data"]
+draft: false
+---
+
+import Payroll from "@/components/uk-jobs/Payroll.astro";
+import ITProfessionals from "@/components/uk-jobs/ITProfessionals.astro";
+import Hiring from "@/components/uk-jobs/Hiring.astro";
+
+I keep seeing posts on Reddit about AI taking people’s jobs. I can’t tell whether it’s happening more often or Reddit has worked out what I’ll click on.
+
+Yet the [UK unemployment rate](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/uklabourmarket/december2026) fell to **4.7%** in the three months to October 2026, down 0.4 percentage points on a year earlier.
+
+Suppose you work weekends at a hotel while studying computer science. You graduate, apply for software jobs and carry on working at reception because you can’t get one.
+
+How would I spot that in the unemployment figures? You’ve had a job the whole time.
+
+## Young people held 37,000 more jobs in hospitality
+
+I followed [Raoul Ruparel’s analysis](https://raoulruparel.substack.com/p/key-uk-sectors-are-shedding-young) back to [HMRC’s payroll figures by age and industry](https://www.gov.uk/government/statistics/uk-payrolled-employments-by-nationality-region-industry-age-and-sex-from-july-2014-to-december-2025).
+
+From December 2022, just after [ChatGPT launched](https://openai.com/index/chatgpt/), to December 2025, the number of UK payroll jobs held by 18–24-year-olds barely changed.
+
+<Payroll />
+
+The rise in hospitality almost exactly matched the fall in information and communication. But the industries started at very different sizes. That was a **6% rise** in one and a **30% fall** in the other.
+
+The chart uses HMRC’s figures by age and sex. The separate age-only table shows a slight fall in the UK total rather than a slight rise. **Both changes were less than 0.2%.**
+
+HMRC counts jobs, not people. We can’t tell whether anyone moved from a software company to a hotel.
+
+## The UK had more IT professionals, but fewer under 25
+
+If the hotel hires you to write software for its booking system, HMRC still counts your job under hospitality.
+
+So I looked at what people do rather than who pays them. The [ONS Annual Population Survey](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/adhocs/3537employmentby3digitoccupationandagegroupuk2021to2025) groups people by their main job across all industries. It covers the whole year and its youngest group starts at 16.
+
+<ITProfessionals />
+
+About **one in 17** IT professionals was under 25 in 2022, compared with **one in 23** in 2025. Treat those as rough estimates. The ONS warns about low survey response rates.
+
+## LinkedIn’s hiring rate for junior software engineers fell 27%
+
+You can be 24 with five years’ experience or 35 and applying for your first job in software.
+
+The [UK government’s analysis of LinkedIn data](https://www.gov.uk/government/publications/entry-level-hiring-in-the-uk-a-snapshot/a-snapshot-of-entry-level-hiring-in-the-uk) compared entry-level roles in the three months to April 2026 with a year earlier. The hiring rate fell **27% for software engineers** and rose **25% for retail assistants**.
+
+Were employers cutting back more on junior hires than on senior ones?
+
+<Hiring />
+
+In engineering, the entry-level hiring rate fell almost twice as fast as the senior rate. In law and sales, senior hiring fell faster.
+
+LinkedIn only covers part of the job market. Across all the industries it tracked, entry-level hiring broadly followed the wider slowdown. The gap in engineering only appeared in early 2026.
+
+## Did AI cause the drop in hiring?
+
+Some employers told the [Bank of England](https://www.bankofengland.co.uk/agents-summary/2026/december-2026) that automation and AI allowed them to leave posts unfilled when people left. Nobody gets made redundant. Nobody gets to apply for the job either.
+
+But the ONS estimates show that the number of IT professionals under 25 actually **rose the year after ChatGPT launched**. It fell in each of the next two years.
+
+Junior software hiring has slowed. So has hiring more generally since the post-pandemic boom. I can’t tell from these figures how many developers companies would have hired without AI.
+
+Go back to the hotel. A year after graduation, you could be checking guests in or fixing the bug that lets two guests book the same room.
+
+Same employer. Same industry. Same unemployment rate.
+
+Only one of those CVs now says **“one year’s experience as a software developer”**.
+
+[Explore the data behind this article ↗](https://github.com/wsjwong/research/tree/main/uk-entry-level-jobs#readme)
+
+<small>Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).</small>

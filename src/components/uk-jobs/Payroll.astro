@@ -1,0 +1,68 @@
+---
+// HMRC, age and sex tables 12, 3 and 13. Each December: total female + male, 18–24.
+const years = [2022, 2023, 2024, 2025];
+const series = [
+  { name: "Accommodation and food services", tone: "up", counts: [629600, 649000, 657700, 666600] },
+  { name: "All industries", tone: "total", counts: [3754000, 3754300, 3735800, 3755700] },
+  { name: "Information and communication", tone: "down", counts: [121900, 107000, 94000, 85300] },
+];
+const signed = (n: number) =>
+  `${n < 0 ? "−" : n > 0 ? "+" : ""}${Math.abs(n).toLocaleString("en-GB")}`;
+const x = (i: number) => (100 * i) / (years.length - 1);
+const y = (change: number) => 50 - change / 800;
+---
+<figure class="not-prose payroll">
+  <figcaption>Change in UK payroll jobs held by 18–24-year-olds
+    <span>December figures compared with 2022</span>
+  </figcaption>
+  <div class="plot" aria-hidden="true">
+    {[40, 20, 0, -20, -40].map(tick => (
+      <div class="rule" style={`top:${y(tick * 1000)}%`}><span>{tick ? `${signed(tick)}k` : '0'}</span></div>
+    ))}
+    {series.map(({ name, tone, counts }) => {
+      const changes = counts.map(n => n - counts[0]);
+      const end = changes[changes.length - 1];
+      return <div class={tone}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points={changes.map((n, i) => `${x(i)},${y(n)}`).join(' ')} />
+        </svg>
+        {changes.map((n, i) => <i style={`left:${x(i)}%;top:${y(n)}%`}></i>)}
+        <div class="label" style={`top:${y(end)}%`}><b>{signed(end)}</b>{name}</div>
+      </div>;
+    })}
+    {years.map((year, i) => <span class="year" style={`left:${x(i)}%`}>{year}</span>)}
+  </div>
+  <div class="sr-only">
+    {series.map(({ name, counts }) => <div>{name}. {counts.map((n,i) => `${years[i]}: ${n.toLocaleString('en-GB')}`).join('; ')}. Net change: {signed(counts[counts.length - 1] - counts[0])}.</div>)}
+  </div>
+</figure>
+<style>
+  :global(main:has(.payroll) h1) { text-wrap:balance; }
+  .payroll { margin:2rem 0; padding-bottom:2.75rem; color:rgb(var(--foreground)); font-size:.86rem; font-variant-numeric:tabular-nums; line-height:1.35; --label:9.8rem; }
+  figcaption { font-size:1.08rem; font-weight:650; text-wrap:balance; }
+  figcaption span { display:block; font-size:.9rem; font-weight:400; margin-top:.2rem; }
+  .plot { overflow-wrap:normal; position:relative; height:15rem; margin:2.3rem var(--label) 0 3.3rem; }
+  .rule { position:absolute; width:100%; border-top:1px solid rgb(var(--foreground) / .16); }
+  .rule span { position:absolute; right:calc(100% + .75rem); transform:translateY(-50%); opacity:.82; }
+  .up { color:rgb(var(--accent)); }
+  .down { color:#b84c08; }
+  :global([data-theme='dark']) .down { color:#ffa665; }
+  svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  polyline { stroke:currentColor; fill:none; stroke-width:2.5; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  i { position:absolute; width:.58rem; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:currentColor; border:1px solid rgb(var(--background)); }
+  .label { position:absolute; left:100%; width:var(--label); padding-left:1.1rem; transform:translateY(-50%); line-height:1.25; }
+  .down .label { transform:translateY(-68%); }
+  .up .label { transform:translateY(-32%); }
+  b { display:block; font-size:1.65rem; letter-spacing:-.035em; }
+  .year { position:absolute; top:calc(100% + 1.25em); transform:translateX(-50%); }
+  @media (max-width:36rem) {
+    .payroll { --label:9.25em; font-size:clamp(.69rem,3.3vw,.84rem); }
+    figcaption { font-size:1rem; }
+    figcaption span { font-size:.82rem; }
+    .plot { margin-left:2.95em; height:13.5rem; margin-top:1.7rem; }
+    .rule span { right:calc(100% + .55em); }
+    .label { padding-left:.85em; }
+    b { font-size:1.5em; }
+    i { width:.5rem; }
+  }
+</style>

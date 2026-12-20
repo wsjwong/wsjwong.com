@@ -1,0 +1,35 @@
+---
+// DSIT, A snapshot of entry-level hiring in the UK, Figure 3 (LinkedIn Economic Graph).
+const fields = [
+  { field: "Engineering", entry: -19, senior: -10 },
+  { field: "Finance", entry: -15, senior: -13 },
+  { field: "Legal", entry: -12, senior: -20 },
+  { field: "Sales", entry: -6, senior: -15 },
+];
+---
+<table class="not-prose hiring">
+  <caption>Change in UK hiring rates on LinkedIn
+    <span>Three months to April 2026 vs the same period in 2025</span>
+  </caption>
+  <thead>
+    <tr><th scope="col">Field</th><th scope="col">Entry level</th><th scope="col">Senior</th></tr>
+  </thead>
+  <tbody>
+    {fields.map(({ field, entry, senior }) => (
+      <tr>
+        <th scope="row">{field}</th>
+        {[entry, senior].map(rate => <td class:list={{larger:rate === Math.min(entry, senior)}}>−{Math.abs(rate)}%</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .hiring { margin:1.75rem 0; width:100%; color:rgb(var(--foreground)); font-size:clamp(.84rem,3.8vw,1rem); line-height:1.4; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; font-weight:650; font-size:clamp(1rem,4.25vw,1.08rem); margin-bottom:.65rem; }
+  caption span { display:block; font-size:.85em; font-weight:400; margin-top:.2rem; text-wrap:balance; }
+  th, td { padding:.48em 0; text-align:right; border-bottom:1px solid rgb(var(--foreground) / .22); }
+  thead th { border-color:rgb(var(--foreground) / .7); }
+  th:first-child { text-align:left; }
+  tbody th { font-weight:400; }
+  .larger, thead th { font-weight:700; }
+</style>
