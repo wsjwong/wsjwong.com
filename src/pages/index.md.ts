@@ -3,8 +3,6 @@ import type { APIRoute } from "astro";
 export const GET: APIRoute = async () => {
   const markdownContent = `# Joe Wong (@wsjwong)
 
-Building products, sharing notes, and shipping in public.
-
 ## Navigation
 
 - [About](/about.md)

@@ -8,6 +8,7 @@ import { defineConfig } from "astro/config";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
 import { SITE } from "./src/site.config";
+import { rehypeTables } from "./src/utils/rehypeTables.mjs";
 import { remarkLazyLoadImages } from "./src/utils/remarkLazyLoadImages.mjs";
 
 export default defineConfig({
@@ -21,6 +22,7 @@ export default defineConfig({
       [remarkCollapse, { test: "Table of contents" }],
       remarkLazyLoadImages,
     ],
+    rehypePlugins: [rehypeTables],
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },
       wrap: true,
@@ -45,9 +47,9 @@ export default defineConfig({
       manifest: {
         name: "Joe Wong",
         short_name: "WS",
-        description: "Building products, sharing notes, and shipping in public.",
-        theme_color: "#2337ff",
-        background_color: "#ffffff",
+        description: SITE.desc,
+        theme_color: "#111a19",
+        background_color: "#111a19",
         display: "standalone",
         orientation: "portrait",
         scope: "/",

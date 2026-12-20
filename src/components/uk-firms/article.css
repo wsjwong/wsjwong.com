@@ -1,28 +1,8 @@
-/* Only this story uses the compact infographic layout. */
-main:has(.uk-figure) {
-  --orange: #b6430a;
-  max-width: 43rem;
-}
-[data-theme="dark"] main:has(.uk-figure) { --orange: #ffa665; }
-main:has(.uk-figure) h1 {
-  text-wrap: balance;
-  font-size: clamp(1.47rem, 6.6vw, 2.15rem);
-  font-weight: 785;
-  line-height: 1.19;
-  letter-spacing: -.032em;
-}
-#article:has(.uk-figure) { color: rgb(var(--foreground)); font-size: 1.035rem; line-height: 1.58; }
-#article:has(.uk-figure) p { margin: .94rem 0; text-wrap: pretty; }
-#article:has(.uk-figure) h2 {
-  margin-top: 2.32rem;
-  text-wrap: balance;
-  font-size: clamp(1.31rem, 5.72vw, 1.65rem);
-  line-height: 1.19;
-  font-weight: 775;
-  letter-spacing: -.025em;
-}
-#article:has(.uk-figure) small { display: block; margin-top: .95rem; font-size: .81rem; line-height: 1.48; opacity: .8; }
-.uk-figure { margin: 1.42rem 0; font-variant-numeric: tabular-nums; }
+/* The charts keep the article type scale and use orange for declines. */
+#article { --orange:#b6430a; }
+[data-theme="dark"] #article { --orange:#ffa665; }
+#article small { display:block;margin-top:.95rem;font-size:.9rem;line-height:1.48;opacity:.88; }
+.uk-figure { overflow-wrap: normal; margin: 1.42rem 0; font-variant-numeric: tabular-nums; }
 .uk-figure figcaption {
   color: rgb(var(--foreground) / .8);
   font-size: clamp(.81rem, 3.58vw, .94rem);

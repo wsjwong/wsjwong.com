@@ -1,0 +1,42 @@
+---
+export interface Props {
+  sections: { slug: string; text: string }[];
+}
+const { sections } = Astro.props;
+---
+<nav class="sections" aria-label="Article sections">
+  {sections.map(({slug, text}, i) => (
+    <a href={`#${slug}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{text}</a>
+  ))}
+</nav>
+
+<script>
+  const dropdown = document.querySelector<HTMLDetailsElement>('.bar details');
+  if (dropdown) {
+    document.addEventListener('click', event => {
+      if (event.target instanceof Element && (event.target.closest('a') || !dropdown.contains(event.target))) {
+        dropdown.open = false;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (dropdown.open && event.key === 'Escape') {
+        dropdown.open = false;
+        dropdown.querySelector('summary')?.focus();
+      }
+    });
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.sidebar .sections a'));
+    const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    function indicate() {
+      let current = -1;
+      headings.forEach((heading, index) => {
+        if (heading && heading.getBoundingClientRect().top <= innerHeight * .28) current = index;
+      });
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll', indicate, { passive: true });
+    indicate();
+  }
+</script>

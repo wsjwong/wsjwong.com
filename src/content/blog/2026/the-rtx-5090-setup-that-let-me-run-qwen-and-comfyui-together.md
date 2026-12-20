@@ -3,6 +3,7 @@ title: "The RTX 5090 Setup That Let Me Run Qwen and ComfyUI Together"
 description: "After testing several combinations on one RTX 5090, I landed on a setup that kept Qwen loaded while still generating images safely."
 pubDatetime: 2026-03-12T09:00:00Z
 tags: ["ai", "gpu", "benchmarks", "local-ai"]
+sectionLabels: ["The setup I kept", "Speed vs safety", "Qwen KV cache", "Practical takeaway"]
 draft: false
 ---
 

@@ -29,7 +29,7 @@ export const SITE: SiteConfig = {
   website: "https://wsjwong.com/",
   author: "Joe Wong",
   profile: "https://wsjwong.com/about/",
-  desc: "Building products, sharing notes, and shipping in public.",
+  desc: "Personal blog of Joe Wong (@wsjwong).",
   title: "Joe Wong",
   ogImage: "avatar.jpg",
   lightAndDarkMode: true,

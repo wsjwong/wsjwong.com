@@ -1,80 +1,18 @@
 ---
 import { getCollection } from "astro:content";
-import Card from "@/components/Card.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
+import PostList from "@/components/PostList.astro";
 import Layout from "@/layouts/Layout.astro";
-import Main from "@/layouts/Main.astro";
 import { SITE } from "@/site.config";
 import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
+import getSortedPosts from "@/utils/getSortedPosts";
 
-const posts = await getCollection("blog", ({ data }) => !data.draft);
-
-const months = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+const posts = getSortedPosts(await getCollection("blog"));
+const years = getPostsByGroupCondition(posts, ({ data }) => data.pubDatetime.getUTCFullYear());
 ---
-
-<Layout title={`Posts | ${SITE.title}`} description="Archive of all blog posts by Joe Wong about products, AI, growth experiments, and lessons from shipping.">
-  <Header />
-  <Main pageTitle="All Posts" pageDesc="Browse all blog posts by year and month.">
-    {
-      Object.entries(
-        getPostsByGroupCondition(posts, (post) => {
-          const pubDate = post.data.pubDatetime || new Date();
-          return new Date(pubDate).getFullYear();
-        }),
-      )
-        .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
-        .map(([year, yearGroup]) => (
-          <div class="mb-8">
-            <h2 class="text-2xl font-bold mb-6 border-b border-accent pb-2">
-              {year}
-              <sup class="text-sm ml-1">{yearGroup.length}</sup>
-            </h2>
-            {Object.entries(
-              getPostsByGroupCondition(yearGroup, (post) => {
-                const pubDate = post.data.pubDatetime || new Date();
-                return new Date(pubDate).getMonth() + 1;
-              }),
-            )
-              .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
-              .map(([month, monthGroup]) => (
-                <div class="mt-8">
-                  <h3 class="text-xl font-bold mb-4">
-                    {months[Number(month) - 1]}
-                    <sup class="text-sm ml-1">{monthGroup.length}</sup>
-                  </h3>
-                  <ul>
-                    {monthGroup
-                      .sort((a, b) => {
-                        const aDate = a.data.pubDatetime || new Date();
-                        const bDate = b.data.pubDatetime || new Date();
-                        return (
-                          Math.floor(new Date(bDate).getTime() / 1000) -
-                          Math.floor(new Date(aDate).getTime() / 1000)
-                        );
-                      })
-                      .map((data) => (
-                        <Card {...data} />
-                      ))}
-                  </ul>
-                </div>
-              ))}
-          </div>
-        ))
-    }
-  </Main>
-  <Footer />
+<Layout title={`Posts | ${SITE.title}`} description="All posts by Joe Wong, by year.">
+  <h1>All posts</h1>
+  {Object.entries(years).reverse().map(([year, entries]) => (
+    <section class="selected"><h2>{year}</h2><PostList posts={entries} short /></section>
+  ))}
+  <footer><a href="/tags/">Browse by tag</a><a href="#top">Back to top ↑</a></footer>
 </Layout>

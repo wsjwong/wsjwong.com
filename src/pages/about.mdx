@@ -1,31 +1,12 @@
 ---
 layout: ../layouts/AboutLayout.astro
 title: "About"
-description: "Joe Wong (@wsjwong) — building products, sharing notes, and shipping in public."
+description: "About Joe Wong (@wsjwong), creator of AI for Sheets and Portrait AI for Professionals."
 ---
 
-import NewsletterForm from "../components/NewsletterForm.astro";
-
-<div class="flex flex-col md:flex-row gap-8 items-start">
-  <div class="w-full md:w-auto md:flex-shrink-0 md:max-w-[281px]">
-    <img src={(import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/") + "avatar.jpg"} alt="Joe Wong" class="w-full h-auto rounded-lg" />
-  </div>
-  <div class="flex-1 min-w-0">
-    <p>Hi, I’m Joe Wong (@wsjwong).</p>
-    <p>I build products and write about shipping, growth experiments, and the lessons that come with it.</p>
-
-    <ul>
-      <li><strong>Portrait AI for Professionals</strong> — launched in 2025.</li>
-      <li><strong>AI for Sheets</strong> — launched in 2024.</li>
-      <li>Previously wrote on Instagram <a href="https://instagram.com/joe.invest" target="_blank" rel="noopener noreferrer">@joe.invest</a> (Business in Chinese).</li>
-      <li>Hosted <a href="https://www.youtube.com/playlist?list=PL34gII-hLXFiZzKGB1rmgrjpymoo1fcVD" target="_blank" rel="noopener noreferrer">ETF觀察室</a> podcast (ETF Investing in Cantonese).</li>
-    </ul>
-
-    <p>
-      Reach out on <a href="https://www.linkedin.com/in/wsjwong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      or follow my work on <a href="https://github.com/wsjwong" target="_blank" rel="noopener noreferrer">GitHub</a>.
-    </p>
-  </div>
-</div>
-
-<NewsletterForm />
+<section class="intro">
+  <img class="photo" src="/joe.webp" width="540" height="499" alt="Joe Wong" />
+  <h1>Hi, I’m Joe.</h1>
+  <p>I launched <a href="https://simplemetrics.xyz/?utm_source=wsjwong.com">AI for Sheets</a> in 2024 and <a href="https://professionalportrait.ai/?utm_source=wsjwong.com">Portrait AI for Professionals</a> in 2025.</p>
+  <p>Before that, I wrote about business in Chinese on Instagram as <a href="https://instagram.com/joe.invest">@joe.invest</a> and hosted <a lang="zh-Hant" href="https://www.youtube.com/playlist?list=PL34gII-hLXFiZzKGB1rmgrjpymoo1fcVD">ETF觀察室</a>, a Cantonese podcast about ETF investing.</p>
+</section>

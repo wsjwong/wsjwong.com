@@ -1,72 +1,110 @@
-@plugin '@tailwindcss/typography';
-
-@layer base {
-  .prose {
-    @apply prose-headings:!mb-3 prose-headings:!text-foreground prose-h3:italic prose-p:!text-foreground prose-a:!text-foreground prose-a:!decoration-dashed prose-a:underline-offset-8 hover:prose-a:text-accent prose-blockquote:!border-l-accent/50 prose-blockquote:opacity-80 prose-figcaption:!text-foreground prose-figcaption:opacity-70 prose-strong:!text-foreground prose-code:rounded prose-code:bg-muted/75 prose-code:p-1 prose-code:!text-foreground prose-code:before:!content-none prose-code:after:!content-none prose-ol:!text-foreground prose-ul:overflow-x-clip prose-ul:!text-foreground prose-li:marker:!text-accent prose-table:text-foreground prose-th:border prose-th:border-border prose-td:border prose-td:border-border prose-img:mx-auto prose-img:!my-2 prose-img:border-2 prose-img:border-border prose-hr:!border-border;
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 0.4rem;
+}
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.15rem;
+  border-left: 0.2rem solid var(--date);
+  color: var(--ink);
+}
+.prose pre {
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
+[data-theme="dark"] pre.astro-code,
+[data-theme="dark"] pre.astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+/* Keep the fallback scroll area inside the article, never on the page. */
+.results {
+  margin: 1.7rem 0;
+  overflow-x: auto;
+}
+.results table {
+  width: 100%;
+  font: 1.02rem/1.4 var(--sans);
+  text-align: left;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.results caption {
+  text-align: left;
+  font-weight: 680;
+  font-size: 1.1em;
+  color: var(--ink);
+  margin-bottom: 0.64rem;
+  text-wrap: balance;
+}
+.results thead {
+  background: var(--wash);
+  color: var(--date);
+}
+.results :is(th, td) {
+  padding: 0.62rem 0.78rem;
+  vertical-align: baseline;
+}
+.results thead th {
+  vertical-align: middle;
+  text-wrap: balance;
+}
+.results tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.results tbody th {
+  font-weight: 480;
+}
+.results table code {
+  font: 620 1em/1.35 var(--sans);
+  color: var(--ink);
+}
+.results [align="right"] {
+  text-align: right;
+}
+.results tbody [align="right"] {
+  font-family: var(--mono);
+  font-size: max(0.875rem, 0.96em);
+  white-space: nowrap;
+}
+.results td[align="right"] {
+  color: var(--date);
+}
+.results tbody tr:has([scope="rowgroup"]) {
+  border-bottom: 0;
+}
+.results tbody tr:has([scope="rowgroup"]) > * {
+  padding-bottom: 0.12rem;
+}
+.results [scope="rowgroup"] {
+  width: 50%;
+}
+.results .takeaway {
+  padding-top: 0;
+  font-size: max(0.875rem, 0.935em);
+}
+@media (max-width: 48rem), (max-height: 570px) {
+  .results {
+    margin: 1.4rem 0;
   }
-  .prose a {
-    @apply break-words hover:!text-accent;
+  .results table {
+    font-size: clamp(0.875rem, 3.78vw, 1rem);
   }
-  .prose thead th:first-child,
-  tbody td:first-child,
-  tfoot td:first-child {
-    padding-inline-start: 0.5714286em !important;
+  .results :is(th, td) {
+    padding: 0.56rem 0.43rem;
   }
-  .prose h2#table-of-contents {
-    @apply mb-2;
+  .results .takeaway {
+    padding-top: 0;
   }
-  .prose details {
-    @apply inline-block cursor-pointer text-foreground select-none;
-  }
-  .prose summary {
-    @apply focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent focus-visible:outline-dashed;
-  }
-  .prose h2#table-of-contents + p {
-    @apply hidden;
-  }
-
-  /* ===== Code Blocks & Syntax Highlighting ===== */
-  pre:has(code) {
-    @apply border border-border;
-  }
-
-  .prose code,
-  .prose blockquote {
-    @apply break-words;
-  }
-
-  .prose table code {
-    /* add line breaks whenever necessary for codes under table */
-    @apply break-all sm:break-normal;
-  }
-
-  pre > code {
-    white-space: pre;
-  }
-
-  /* Light mode syntax highlighting contrast improvements */
-  html[data-theme="light"] pre:has(code),
-  html[data-theme="light"] pre:has(code) span,
-  :root pre:has(code),
-  :root pre:has(code) span {
-    /* Darken comment colors by ~30% total for better contrast */
-    --shiki-color-comment: #495057;
-    --shiki-token-comment: #495057;
-  }
-
-  /* Override inline styles for comments in light mode */
-  html[data-theme="light"] pre code span[style*="color:#6C757D"],
-  :root pre code span[style*="color:#6C757D"] {
-    color: #495057 !important;
-  }
-
-  /* Apply Dark Theme (if multi-theme specified) */
-  html[data-theme="dark"] pre:has(code),
-  html[data-theme="dark"] pre:has(code) span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+@media (max-width: 22.8rem) {
+  .results :is(th, td) {
+    padding-inline: 0.29rem;
   }
 }

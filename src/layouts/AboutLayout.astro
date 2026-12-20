@@ -1,27 +1,28 @@
 ---
-import Container from "@/components/Container.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
+import { getCollection } from "astro:content";
+import NewsletterForm from "@/components/NewsletterForm.astro";
+import PostList from "@/components/PostList.astro";
 import { SITE } from "@/site.config";
+import getSortedPosts from "@/utils/getSortedPosts";
 import Layout from "./Layout.astro";
 
-export interface Props {
-  frontmatter: {
-    title: string;
-    description?: string;
-  };
+interface Props {
+  frontmatter: { title: string; description?: string };
 }
-
 const { frontmatter } = Astro.props;
+const picks = [
+  "2026/one-person-company-ai",
+  "2025/9-months-running-rewardful",
+  "2017/ionic-app-from-mockup-to-app-store-background",
+];
+const posts = getSortedPosts(await getCollection("blog")).filter((post) => picks.includes(post.id));
 ---
-
-<Layout title={`${frontmatter.title} | ${SITE.title}`} description={frontmatter.description}>
-  <Header />
-  <Container as="main" id="main-content" size="content" class="pb-12">
-    <section id="about" class="prose mb-28 mt-8 max-w-3xl prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
-      <slot />
-    </section>
-  </Container>
-  <Footer />
+<Layout kind="about" title={`${frontmatter.title} | ${SITE.title}`} description={frontmatter.description}>
+  <slot />
+  <section class="selected">
+    <h2>A few things I’ve written</h2>
+    <PostList {posts} />
+  </section>
+  <p>Find me on <a href="https://github.com/wsjwong">GitHub ↗</a> or <a href="https://www.linkedin.com/in/wsjwong/">LinkedIn ↗</a>.</p>
+  <footer><NewsletterForm /><a href="/rss.xml">RSS</a></footer>
 </Layout>

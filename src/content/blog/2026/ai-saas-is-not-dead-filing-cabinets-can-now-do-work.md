@@ -4,6 +4,7 @@ description: "Most clients already know AI can code. What they care about is whe
 pubDatetime: 2026-03-06T00:00:00Z
 tags: ["ai", "saas", "agents", "products"]
 featured: true
+sectionLabels: ["AI coding", "What clients want", "Systems of process", "Is SaaS dead?", "Trust", "Boring features", "Takeaway"]
 draft: false
 source: "https://www.youtube.com/watch?v=0lzo2tFBFy8"
 ---

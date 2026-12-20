@@ -1,5 +1,7 @@
 ---
-import { ClientRouter } from "astro:transitions";
+import Header from "@/components/Header.astro";
+import Sections from "@/components/Sections.astro";
+import ThemeButton from "@/components/ThemeButton.astro";
 import { SITE } from "@/site.config";
 import "@/styles/global.css";
 import Analytics from "@/components/Analytics.astro";
@@ -19,7 +21,8 @@ export interface Props {
   noindex?: boolean;
   pubDatetime?: Date;
   modDatetime?: Date | null;
-  scrollSmooth?: boolean;
+  kind?: "home" | "post" | "about" | "page";
+  sections?: { slug: string; text: string }[];
 }
 
 const {
@@ -31,7 +34,8 @@ const {
   noindex = false,
   pubDatetime,
   modDatetime,
-  scrollSmooth = false,
+  kind = "page",
+  sections = [],
 } = Astro.props;
 
 const resolvedOgImage = /^https?:\/\//.test(ogImage)
@@ -43,11 +47,10 @@ const socialImageURL = new URL(resolvedOgImage, Astro.url);
 ---
 
 <!doctype html>
-<html lang={SITE.lang ?? "en"} class={scrollSmooth ? "scroll-smooth" : undefined}>
+<html lang={SITE.lang ?? "en"} data-theme="dark" id="top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="view-transition" content="same-origin" />
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
     <link rel="alternate icon" type="image/x-icon" href={withBase("favicon.ico")} />
     <link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
@@ -102,8 +105,8 @@ const socialImageURL = new URL(resolvedOgImage, Astro.url);
       href={`${SITE.website}rss.xml`}
     />
 
-    <meta name="theme-color" content="#2337ff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1219" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#111a19" />
+    <script is:inline src={withBase("toggle-theme.js")}></script>
 
     {
       // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
@@ -117,15 +120,24 @@ const socialImageURL = new URL(resolvedOgImage, Astro.url);
       )
     }
 
-    <ClientRouter />
-
-    <script is:inline src={withBase("toggle-theme.js")}></script>
-
-    <!-- Twitter Widget Script -->
-    <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   </head>
-  <body>
-    <slot />
+  <body class={kind}>
+    <Header home={kind === 'home'} {sections} />
+    <main id="main-content">
+      {kind !== 'home' && (
+        <div class="bar">
+          <a class="back" href="/">← All posts</a>
+          {sections.length > 0 && (
+            <details>
+              <summary>Sections <span aria-hidden="true">⌄</span></summary>
+              <Sections {sections} />
+            </details>
+          )}
+          <ThemeButton />
+        </div>
+      )}
+      <slot />
+    </main>
     <Analytics />
   </body>
 </html>

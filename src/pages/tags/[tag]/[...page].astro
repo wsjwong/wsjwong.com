@@ -1,12 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import type { GetStaticPathsOptions } from "astro";
-import Card from "@/components/Card.astro";
-import Footer from "@/components/Footer.astro";
-import Header from "@/components/Header.astro";
-import Pagination from "@/components/Pagination.astro";
+import PostList from "@/components/PostList.astro";
 import Layout from "@/layouts/Layout.astro";
-import Main from "@/layouts/Main.astro";
 import { SITE } from "@/site.config";
 import getPostsByTag from "@/utils/getPostsByTag";
 import getUniqueTags from "@/utils/getUniqueTags";
@@ -26,25 +22,14 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   });
 }
 
-const params = Astro.params;
-const { tag } = params;
 const { page, tagName } = Astro.props;
 ---
-
 <Layout title={`Tag: ${tagName} | ${SITE.title}`}>
-  <Header />
-  <Main
-    pageTitle={[`Tag:`, `${tagName}`]}
-    titleTransition={tag}
-    pageDesc={`All the articles with the tag "${tagName}".`}
-  >
-    <h1 slot="title" transition:name={tag}>{`Tag:${tag}`}</h1>
-    <ul>
-      {page.data.map((data) => <Card {...data} />)}
-    </ul>
-  </Main>
-
-  <Pagination {page} />
-
-  <Footer noMarginTop={page.lastPage > 1} />
+  <h1>#{tagName}</h1>
+  <PostList posts={page.data} />
+  <footer>
+    {page.url.prev && <a href={page.url.prev}>← Previous</a>}
+    <a href="/tags/">All tags</a>
+    {page.url.next && <a href={page.url.next}>Next →</a>}
+  </footer>
 </Layout>

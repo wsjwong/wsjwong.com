@@ -4,7 +4,6 @@ description: "My .xyz domain was instantly flagged for abuse and suspended, with
 pubDatetime: 2025-11-27T00:00:00Z
 tags: ["domains", "lessons"]
 draft: false
-heroImage: "/blog-images/namecheap-xyz-domain-suspension.jpeg"
 ---
 
 Recently I had an unpleasant experience purchasing a `.xyz` domain through Namecheap. The moment I completed the purchase, the domain was flagged as “reported abuse” and immediately suspended, even though I had not used it in any way.

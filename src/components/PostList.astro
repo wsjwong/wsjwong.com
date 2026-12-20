@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPath } from "@/utils/getPath";
+import Datetime from "./Datetime.astro";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  short?: boolean;
+}
+const { posts, short } = Astro.props;
+---
+<ul class:list={['post-list', { short }]}>
+  {posts.map(({id, filePath, data}) => (
+    <li><a href={getPath(id, filePath)}>
+      <Datetime date={data.pubDatetime} {short} />
+      <span>{data.title.replaceAll('RTX 5090', 'RTX\u00a05090')}</span>
+    </a></li>
+  ))}
+</ul>

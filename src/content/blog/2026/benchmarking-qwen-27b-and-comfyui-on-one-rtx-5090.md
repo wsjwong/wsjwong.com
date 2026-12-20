@@ -3,6 +3,7 @@ title: "Benchmarking Qwen 27B and ComfyUI on One RTX 5090"
 description: "I benchmarked several memory and cache combinations to see which RTX 5090 setup gave the best balance between image speed and VRAM safety."
 pubDatetime: 2026-03-12T09:30:00Z
 tags: ["ai", "gpu", "benchmarks", "local-ai"]
+sectionLabels: ["Test goal", "Test setup", "Three-image runs", "Why lowvram_default", "KV cache", "Operating rules", "Takeaway"]
 draft: false
 ---
 
@@ -57,18 +58,18 @@ The main thing is this:
 
 ## The main result
 
-Here is the simplified version of the benchmark:
+Table: Three-image runs
 
-| Setup | 3-image time | Lowest free VRAM | Takeaway |
+| Setup | Time (s) | Min free VRAM (MB) | Takeaway |
 |---|---:|---:|---|
-| `normal_reserve4` | `9.972s` | `233MB` | Fastest, but too close to the edge |
-| `normal_default` | `11.467s` | `212MB` | Also fast, also risky |
-| `lowvram_default` | `16.615s` | `7913MB` | Best balance |
-| `lowvram_reserve4` | `19.105s` | `7913MB` | Safer, but slower than needed |
-| `normal_cacheNone_reserve4` | `19.748s` | `7433MB` | Safe, but throughput drops |
-| `normal_cacheNone` | `20.475s` | `7403MB` | Safe, but throughput drops |
-| `lowvram_cacheNone_reserve4` | `35.328s` | `10185MB` | Very conservative, too slow |
-| `lowvram_cacheNone` | `38.991s` | `10155MB` | Very conservative, too slow |
+| `normal_reserve4` | 9.972 | 233 | Fastest, but too close to the edge |
+| `normal_default` | 11.467 | 212 | Also fast, also risky |
+| `lowvram_default` | 16.615 | 7,913 | Best balance |
+| `lowvram_reserve4` | 19.105 | 7,913 | Safer, but slower than needed |
+| `normal_cacheNone_reserve4` | 19.748 | 7,433 | Safe, but throughput drops |
+| `normal_cacheNone` | 20.475 | 7,403 | Safe, but throughput drops |
+| `lowvram_cacheNone_reserve4` | 35.328 | 10,185 | Very conservative, too slow |
+| `lowvram_cacheNone` | 38.991 | 10,155 | Very conservative, too slow |
 
 The fastest setup was clearly `normal_reserve4`.
 
@@ -102,13 +103,13 @@ So my final ComfyUI choice was:
 
 I also compared Qwen's KV cache modes because the LLM side matters just as much in a shared setup.
 
-The measured dedicated VRAM usage looked like this:
+Table: Qwen KV cache at 28k context
 
-| KV cache mode | VRAM used | Difference vs `q4_0` | Eval rate |
+| KV cache | VRAM (MB) | vs q4_0 (MB) | Eval (tok/s) |
 |---|---:|---:|---:|
-| `q4_0` | `23075.8MB` | baseline | `62.17 tok/s` |
-| `q8_0` | `23523.8MB` | `+448MB` | `62.94 tok/s` |
-| `f16` | `24243.8MB` | `+1168MB` | `59.44 tok/s` |
+| `q4_0` | 23,075.8 | baseline | 62.17 |
+| `q8_0` | 23,523.8 | +448 | 62.94 |
+| `f16` | 24,243.8 | +1,168 | 59.44 |
 
 This was useful for one reason:
 

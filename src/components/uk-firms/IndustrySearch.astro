@@ -87,14 +87,21 @@ const lookup = Object.entries(firms).map(([code, { name, years }]) => ({
   input { width:100%; padding:.62rem .76rem; border:1px solid rgb(var(--foreground) / .33); border-radius:.4rem; font-size:1rem; }
   input::placeholder { color:rgb(var(--foreground) / .7); font-size:.91rem; }
   .matches { max-height:19rem; overflow:auto; padding:.6rem 0; border-bottom:1px solid rgb(var(--border)); }
-  table { width:100%; text-align:right; table-layout:fixed; margin-bottom:.75rem; }
+  table { width:100%; text-align:right; border-collapse:collapse; margin-bottom:.75rem; }
   caption { text-align:left; font-weight:600; padding:.4rem 0; }
-  th, td { font-weight:400; padding:.35rem 0; }
-  th:first-child { text-align:left; width:16%; }
+  thead { background:var(--wash); color:var(--date); }
+  tbody tr { border-bottom:1px solid var(--line); }
+  th, td { padding:.42rem .28rem; white-space:nowrap; }
+  td { font-variant-numeric:tabular-nums; }
+  th:first-child { text-align:left; }
   tbody th { font-weight:700; }
   tbody tr:first-child th { color:rgb(var(--accent)); }
   tbody tr:last-child th { color:var(--orange); }
   @media(max-width:42rem){
-    industry-explorer { font-size:clamp(.73rem,3.25vw,.91rem); }
+    industry-explorer { font-size:.875rem; }
+    th,td { padding-inline:.14rem; }
+  }
+  @media(max-width:22.8rem){
+    th,td { padding-inline:.08rem; letter-spacing:-.025em; }
   }
 </style>
