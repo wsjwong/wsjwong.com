@@ -256,6 +256,12 @@ footer {
 footer a {
   padding: 0.5rem 0;
 }
+.post .copyright {
+  flex-basis: 100%;
+}
+.copyright a {
+  white-space: nowrap;
+}
 
 /* Navigation */
 .tags {
@@ -354,6 +360,7 @@ footer a {
 .prose a,
 .about main p a,
 .about footer a,
+.copyright a,
 .post-list span {
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -362,6 +369,7 @@ footer a {
 }
 .prose a:hover,
 .about main a:hover,
+.copyright a:hover,
 .post-list a:hover span {
   text-decoration-thickness: 2px;
 }

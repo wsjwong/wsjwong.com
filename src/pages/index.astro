@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Copyright from "@/components/Copyright.astro";
 import Datetime from "@/components/Datetime.astro";
 import StructuredData from "@/components/StructuredData.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -22,7 +23,7 @@ const posts = getSortedPosts(await getCollection("blog"));
     </article>
   ))}
   <footer>
-    <span>© {new Date().getUTCFullYear()} {SITE.title}</span>
+    <Copyright />
     <div><a href="/posts/">Archive</a><a href="https://github.com/wsjwong">GitHub ↗</a><a href="https://www.linkedin.com/in/wsjwong/">LinkedIn ↗</a></div>
   </footer>
 </Layout>

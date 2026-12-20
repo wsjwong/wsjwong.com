@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, render } from "astro:content";
+import Copyright from "@/components/Copyright.astro";
 import Datetime from "@/components/Datetime.astro";
 import StructuredData from "@/components/StructuredData.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -111,6 +112,7 @@ const wordCount = (post.body ?? "").split(/\s+/).length;
     <a href="/">← All posts</a>
     <a href="/about/#subscribe">Subscribe</a>
     <a href="#top">Back to top ↑</a>
+    <Copyright />
   </footer>
 </Layout>
 
