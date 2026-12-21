@@ -17,6 +17,23 @@ function wrapIdentifier(code) {
     .flatMap((value, i) => [...(i ? [element("wbr", [])] : []), { type: "text", value }]);
 }
 
+// Opt in with <!-- bars --> after a numeric column heading. Scale the bars
+// from zero to the largest displayed value; the text stays the source of truth.
+function addBars(header, cells) {
+  const values = cells.map((cell) => Number(cell.children[0]?.value?.replaceAll(",", "")));
+  const max = Math.max(...values);
+  if (!(max > 0) || values.some((v) => !Number.isFinite(v) || v < 0)) return;
+  header.properties.className = ["bar-column"];
+  cells.forEach((cell, i) => {
+    cell.children = [
+      element("span", cell.children, {
+        className: ["bar-value"],
+        style: `--share:${(100 * values[i]) / max}%`,
+      }),
+    ];
+  });
+}
+
 // Keep the original Markdown usable in the .md feed. In HTML, promote the
 // preceding “Table: …” paragraph to a caption and give row labels real scopes.
 export function rehypeTables() {
@@ -27,6 +44,14 @@ export function rehypeTables() {
       const headers = elements(elements(head)[0]);
       for (const cell of headers) cell.properties.scope = "col";
       const rows = elements(body);
+      headers.forEach((header, i) => {
+        if (header.children.at(-1)?.value === "<!-- bars -->") {
+          addBars(
+            header,
+            rows.map((row) => elements(row)[i])
+          );
+        }
+      });
       for (const row of rows) {
         const label = elements(row)[0];
         label.tagName = "th";

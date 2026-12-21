@@ -76,6 +76,21 @@
 .results td[align="right"] {
   color: var(--date);
 }
+.results thead .bar-column {
+  width: 60%;
+  text-align: left;
+}
+.results .bar-value {
+  display: grid;
+  grid-template-columns: 1fr 6ch;
+  align-items: center;
+  gap: 0.5em;
+}
+.results .bar-value::before {
+  content: "";
+  height: 0.55em;
+  background: linear-gradient(to right, var(--date) var(--share), var(--wash) var(--share));
+}
 .results tbody tr:has([scope="rowgroup"]) {
   border-bottom: 0;
 }
